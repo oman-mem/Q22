@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>معرفتك طــاقة</title>
+  <style>
+  
+ 
+    body {
+      font-family:MyCustomArabicFont, 'Arial';
+      direction: rtl;
+      text-align: center;
+      background-image: url('BG1.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+   
+	  height: 100vh;
+    }
+    h1 { color: #333;
+		
+		}
+ 
+    .number-button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #969595;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    .question-box {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: inline-block;
+      text-align: right;
+    }
+	@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.question-box {
+  margin-top: 30px;
+  padding: 20px;
+  background: linear-gradient(135deg, #ffffff, #f0f0f0);
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  display: inline-block;
+  text-align: right;
+  animation: fadeInUp 0.6s ease-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question-box:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+    .option { margin: 10px 0; }
+    .result { font-weight: bold; margin-top: 10px; font-size: 20px; }
+    .correct { color: green; }
+    .wrong { color: red; }
+    .timer { font-size: 18px; margin-top: 10px; color: #d9534f; }
+    #pauseButton {
+      margin-right: 10px;
+      padding: 5px 10px;
+      font-size: 16px;
+      background-color: #ffc107;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+	#timeDisplay {
+  font-family: 'Cairo', 'Tahoma', sans-serif;
+  font-size: 22px;
+  font-weight: bold;
+  color: #007bff;
+  background-color: #e0e0e0; /* لون رمادي فاتح */
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+
+
+
+  </style>
+</head>
+<body>
+
+  
+  <h1> المسابقة الثقافية " معرفتك طاقة "</h1>
+ <link href="https://fonts.googleapis.com/css?family=Cairo&display=swap" rel="stylesheet"></link>
+
+  <div id="buttons">
+    <button class="number-button" onclick="showQuestion(1)">1</button>
+    <button class="number-button" onclick="showQuestion(2)">2</button>
+    <button class="number-button" onclick="showQuestion(3)">3</button>
+	<button class="number-button" onclick="showQuestion(4)">4</button>
+	<button class="number-button" onclick="showQuestion(5)">5</button>
+	<button class="number-button" onclick="showQuestion(6)">6</button>
+	<button class="number-button" onclick="showQuestion(7)">7</button>
+	<button class="number-button" onclick="showQuestion(8)">8</button>
+	<button class="number-button" onclick="showQuestion(9)">9</button>
+	<button class="number-button" onclick="showQuestion(10)">10</button>
+	<button class="number-button" onclick="showQuestion(11)">11</button>
+    <button class="number-button" onclick="showQuestion(12)">12</button>
+    <button class="number-button" onclick="showQuestion(13)">13</button>
+	<button class="number-button" onclick="showQuestion(14)">14</button>
+	<button class="number-button" onclick="showQuestion(15)">15</button>
+	<button class="number-button" onclick="showQuestion(16)">16</button>
+	<button class="number-button" onclick="showQuestion(17)">17</button>
+	<button class="number-button" onclick="showQuestion(18)">18</button>
+	<button class="number-button" onclick="showQuestion(19)">19</button>
+	<button class="number-button" onclick="showQuestion(20)">20</button>
+	<button class="number-button" onclick="showQuestion(21)">21</button>
+	<button class="number-button" onclick="showQuestion(22)">22</button>
+    <button class="number-button" onclick="showQuestion(23)">23</button>
+    <button class="number-button" onclick="showQuestion(24)">24</button>
+	<button class="number-button" onclick="showQuestion(25)">25</button>
+	<button class="number-button" onclick="showQuestion(26)">26</button>
+	<button class="number-button" onclick="showQuestion(27)">27</button>
+	<button class="number-button" onclick="showQuestion(28)">28</button>
+	<button class="number-button" onclick="showQuestion(29)">29</button>
+	<button class="number-button" onclick="showQuestion(30)">30</button>
+	<button class="number-button" onclick="showQuestion(31)">31</button>
+	<button class="number-button" onclick="showQuestion(32)">32</button>
+	<button class="number-button" onclick="showQuestion(33)">33</button>
+	<button class="number-button" onclick="showQuestion(34)">34</button>
+	<button class="number-button" onclick="showQuestion(35)">35</button>
+	<button class="number-button" onclick="showQuestion(36)">36</button>
+	<button class="number-button" onclick="showQuestion(37)">37</button>
+	<button class="number-button" onclick="showQuestion(38)">38</button>
+	<button class="number-button" onclick="showQuestion(39)">39</button>
+	
+    <button class="number-button" id="resetButton" onclick="resetQuiz()" style="display:none;">🔄 إعادة الاختبار</button>
+  </div>
+
+  <div class="question-box" id="questionBox"></div>
+  <div class="timer" id="timerBox">
+    <span id="timeDisplay">الوقت المتبقي: 40 ثانية</span>
+    <button onclick="togglePause()" id="pauseButton" style="display:none;">⏸️طلب مساعدة</button>
+  </div>
+  <div class="result" id="resultBox"></div>
+
+  <audio id="correctSound" src="correct.mp3" preload="auto"></audio>
+  <audio id="wrongSound" src="wrong.mp3" preload="auto"></audio>
+
+  <script>
+    const questions = {
+      1: { text: "ما هو متوسط الإنتاج اليومي للنفط الخام والمكثفات في 2024؟", options: ["950 ألف برميل", "843 ألف برميل", "992.6 ألف برميل", "1020 ألف برميل"], correct: 2 },
+      2: { text: "ما نسبة التعمين في قطاع النفط والغاز للعام 2024 ؟", options: ["83 %", "91 %", "95 %", "87 %"], correct: 1 },
+      3: { text: "يعتمد تصنيف الهيدروجين الأخضر على : ", options: ["مصدر إنتاجه ", "لون الغاز نفسه", "طريقة تخزينه","جميع ما ذكر"], correct: 0 },
+	  4: { text: "ما إجمالي إنتاج الخامات المعدنية في سلطنة عمان لعام 2024؟", options: ["67.7 مليون طن", "85 مليون طن", "60.5 مليون طن", "35.9 مليون طن"], correct: 0 },
+	  5: { text: "ما إجمالي عدد الحقول المنتجة في سلطنة عمان؟", options: ["500", "625", "570", "475"], correct: 3 },
+	  6: { text: "كم عدد معايير الاجادة المؤسسية؟ ", options: ["5", "7", "6", "4"], correct: 1 },
+	  7: { text: "ما اسم المركب الناتج من اتحاد الهيدروجين مع الأكسجين؟", options: ["الميثان", "ثاني أكسيد الكربون", "الماء", "الأمونيا"], correct: 2 },
+	  8: { text: "كم عدد التراخيص التعدينية الدائمة التي تم إصدارها في 2024؟", options: ["12", "18", "10", "14"], correct: 3 },
+	  9: { text: "ما هو إجمالي احتياطي سلطنة عمان من النفط الخام والمكثفات في نهاية 2024؟", options: ["5,000 مليون برميل", "4,825 مليون برميل ", "4,300 مليون برميل", "5,200 مليون برميل"], correct: 1 },
+	  10: { text: "ما نسبة التعمين في قطاع المعادن للعام 2024 ؟", options: ["23", "33", "27", "19"], correct: 0 },
+	  11: { text: "ما هو المعدن المستخدم في الالواح الشمسية للطاقة المتجددة ؟", options: ["الزجاج", "الرخام", "سيليكا ", "الجبس"], correct: 2 },
+	  12: { text: "ما هو إجمالي احتياطي سلطنة عمان من الغاز الطبيعي في نهاية 2024؟", options: ["23.3 تيريليون قدم مكعب ", "30.3 تيريليون قدم مكعب", "27.3 تيريليون قدم مكعب", "37.3 تيريليون قدم مكعب "], correct: 0 },
+	  13: { text: "ما عدد شركات الامتياز العاملة في قطاع الاستكشاف والإنتاج في قطاع النفط والغاز؟", options: ["25", "16", "33", "20"], correct: 1 },
+	  14: { text: "ما اسم الهوية المعتمدة لتعزيز المحتوى المحلي؟", options: ["تمكين", "بناء", "روافد", "مجد"], correct: 3 },
+	  15: { text: "ما الهدف الذي تسعى سلطنة عمان إلى تحقيقه في إنتاج الهيدروجين الأخضر بحلول عام 2030؟", options: [" 1.38 مليون طن سنويًا ", "1 مليون طن سنويًا", "500,000 طن سنويًا", "2.33 مليون طن سنويًا"], correct: 0 },
+	  16: { text: "كم عدد التراخيص التنقيبية التي تم إصدارها في 2024؟", options: ["15", "10", "12", "8"], correct: 2 },
+	  17: { text: "هل يمكن تعدين النحاس فوق سطح الأرض؟", options: ["نعم", "لا"], correct: 0 },
+	  18: { text: "ما هو متوسط سعر برميل النفط الخام العُماني في عام 2024؟", options: ["90.30 دولار", "80.79 دولار", "75.1 دولار", "85.3 دولار"], correct: 1 },
+	  19: { text: "تم حفر بئر فهود-1 في:", options: ["1956", "1950", "1964", "1953"], correct: 0 },
+	  20: { text: "أكبر مستورد للنفط الخام العماني هو؟", options: ["تايوان", "	الولايات المتحدة الأمريكية", "كوريا", " الصين"], correct: 3 },
+	  21: { text: "	احد معايير الاداء المؤسسي هي :", options: ["الاجادة المؤسسية", "الأوامر السامية و قرارات مجلس الوزراء ", "التحول الرقمي", "جميع ما سبق "], correct: 3 },
+	  22: { text: "ما الاستخدام الصناعي الأكثر شيوعًا للهيدروجين؟", options: ["تصنيع الأسمدة ", "إنتاج الزجاج", " تصنيع البلاستيك", "إنتاج الكهرباء"], correct: 0 },
+	  23: { text: "كم عدد الشركات العاملة في مناطق الامتياز التعديني في 2024؟", options: ["12 شركات", "10 شركات", "8 شركات", "14 شركات"], correct: 1 },
+	  24: { text: "ما هي العملية التي يتم استخراج عينة من أرض المحجر لمعاينتها؟ ", options: ["Digging", "Exploration", "Mining", "Coring"], correct: 3 },
+	  25: { text: "ما هو الإجراء الصحيح عند حدوث حريق في مبنى الوزارة؟", options: ["مغادرة المبنى فورًا عبر المخارج الطارئة وإبلاغ فريق الطوارئ", "جمع الممتلكات الشخصية قبل الخروج", "استخدام المصاعد للوصول إلى الخارج بسرعة", "انتظار التعليمات داخل المكتب"], correct: 0 },
+	  26: { text: "عند أي درجة حرارة يتم سيلان (تكاثف) غاز الهيدروجين ليصبح سائلاً تحت الضغط الجوي العادي (1 atm)؟", options: ["-183 درجة مئوية", "-78.5 درجة مئوية", "-252.9 درجة مئوية", "-196 درجة مئوية"], correct: 2 },
+	  27: { text: "يعتبر معيار الابتكار ضمن معايير :", options: ["التحول الرقمي ", "الاجادة المؤسسية ", "تنفيذ الخطط السنوية ومستهدفات رؤية عمان 2040", "التواصل والتفاعل"], correct: 1 },
+	  28: { text: "الهيدروجين هو أقل العناصر:", options: ["وفرةً", "نشاطًا", "وزنًا ", "استقرارًا"], correct: 2 },
+	  29: { text: "ما هو المشروع الذي بدأ تصدير النحاس منه في عام 2024؟", options: ["مشروع الغيزيين", "مشروع السيب", "مشروع الدقم", "مشروع منح "], correct: 0 },
+	  30: { text: "كم عدد مناطق امتياز النفط و الغاز المشغولة لعام 2025 ؟", options: ["33", "41", "29", "36"], correct: 3 },
+	  31: { text: "جميع المؤشرات أدناه تعتبر من ضمن معيار الابتكار ، ما عدا :", options: ["عدد الاجراءات المحسنة ", "عدد الشراكات والمبادرات المفعلة للابتكار ", "رضا العملاء ", "عدد البحوث و الدراسات المستفاد منها بالوحدة"], correct: 2 },
+	  32: { text: "ما أكبر خطر مرتبط بتخزين الهيدروجين؟", options: ["قابليته للاشتعال والانفجار ", "سميّته العالية", "يسبب تآكل المعادن", "يسبب التلوث الإشعاعي"], correct: 0 },
+	  33: { text: "ما   هي نسبة المساهمة المجتمعية في قطاع المعادن من المبيعات ؟ ", options: ["3%", "1%", "7%", "10%"], correct: 1 },
+	  34: { text: "ما هو  العنصر المستخدم في صناعة  المتفجرات المستخدمة في تفجير المحاجر ؟", options: ["Gas", "O2", "CO2", "Fuel oil"], correct: 3 },
+	  35: { text: "ما اسم الشركة التي تدير معظم المصافي في السلطنة؟", options: ["أوكيو", "	الشركة العمانية للغاز المسال", "شركة مصافي عمان ", "شركة الغاز المتكاملة "], correct: 0 },
+      36: { text: "متى تم تدشين منصة تجاوب؟", options: ["يناير 2024", "أبريل 2025", "أكتوبر 2024", "فبراير 2025 "], correct: 3 },
+	  37: { text: "ما هي الصناعات المرتبطة باستخدام معدن الكاولين؟", options: ["الاوراق", "	خيوط الاقمشة", "الاطارات", "	اقلام السبورة"], correct: 0 },
+	  38: { text: "في أي ولاية يتركز خام اللاترايت في سلطنة عُمان؟", options: ["ابراء", "صور", "سمائل", "صلاله"], correct: 0 },
+	  39: { text: "تصريح التفجير في قطاع التعدين يتطلب موافقة من:", options: ["شرطة عمان السلطانية وهيئة البيئة ", "شرطة عمان السلطانية  ووزارة الدفاع ", "شرطة عمان السلطانية وهيئة البيئة ووزارة التراث والسياحة ", "شرطة عمان السلطانية  ووزارة الطاقة والمعادن"], correct: 3 }
+	};
+
+    
+    let answered = {};
+    let timer;
+    let timeLeft = 40;
+    let isPaused = false;
+
+    function showQuestion(num) {
+      clearInterval(timer);
+      timeLeft = 40;
+      isPaused = false;
+      document.getElementById("timeDisplay").innerText = `الوقت المتبقي: ${timeLeft} ثانية`;
+      document.getElementById("pauseButton").innerText = "⏸️طلب مساعدة";
+      document.getElementById("pauseButton").style.display = "inline-block";
+	  document.getElementById("questionBox").style.display = "inline-block"
+
+      if (answered[num]) {
+        document.getElementById("resultBox").innerHTML = "✅ لقد أجبت على هذا السؤال مسبقًا.";
+        document.getElementById("resultBox").className = "result correct";
+        return;
+      }
+
+      const q = questions[num];
+      let html = `<h2>${q.text}</h2><form id="quizForm">`;
+      q.options.forEach((opt, i) => {
+        html += `<div class="option"><input type="radio" name="answer" value="${i}" id="opt${i}">
+                 <label for="opt${i}">${opt}</label></div>`;
+      });
+      html += `<button type="button" onclick="checkAnswer(${num})">تحقق من الإجابة</button></form>`;
+      document.getElementById("questionBox").innerHTML = html;
+      document.getElementById("resultBox").innerHTML = "";
+      document.getElementById("resultBox").className = "result";
+
+      timer = setInterval(() => {
+        if (!isPaused) {
+          timeLeft--;
+          document.getElementById("timeDisplay").innerText = `الوقت المتبقي: ${timeLeft} ثانية`;
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            document.getElementById("timeDisplay").innerText = "⏰ انتهى الوقت!";
+            document.getElementById("pauseButton").style.display = "none";
+            document.getElementById("quizForm").querySelectorAll("input, button").forEach(el => el.disabled = true);
+            document.getElementById("resultBox").innerHTML = "❌ لم يتم الإجابة في الوقت المحدد.";
+            document.getElementById("resultBox").className = "result wrong";
+            answered[num] = true;
+            document.querySelector(`#buttons button:nth-child(${num})`).style.display = "none";
+            if (Object.keys(answered).length === Object.keys(questions).length) {
+              document.getElementById("resetButton").style.display = "inline-block";
+            }
+          }
+        }
+      }, 1000);
+    }
+
+    function togglePause() {
+      isPaused = !isPaused;
+      const btn = document.getElementById("pauseButton");
+      btn.innerText = isPaused ? "▶️ استئناف" : "⏸️طلب مساعدة";
+    }
+
+    function checkAnswer(num) {
+      const selected = document.querySelector('input[name="answer"]:checked');
+      const resultBox = document.getElementById("resultBox");
+      if (!selected) {
+        resultBox.innerHTML = "يرجى اختيار إجابة أولاً.";
+        resultBox.className = "result";
+        return;
+      }
+
+      const correct = questions[num].correct;
+      if (parseInt(selected.value) === correct) {
+        resultBox.innerHTML = "✅ إجابة صحيحة!";
+        resultBox.className = "result correct";
+        document.getElementById("correctSound").play();
+        answered[num] = true;
+      } else {
+        resultBox.innerHTML = "❌ إجابة خاطئة. حاول مرة أخرى.";
+        resultBox.className = "result wrong";
+        document.getElementById("wrongSound").play();
+        answered[num] = true;
+      }
+	document.getElementById("questionBox").style.display = "none";
+      document.querySelector(`#buttons button:nth-child(${num})`).style.display = "none";
+      document.getElementById("pauseButton").style.display = "none";
+
+      if (Object.keys(answered).length === Object.keys(questions).length) {
+        document.getElementById("resetButton").style.display = "inline-block";
+      }
+
+      clearInterval(timer);
+      document.getElementById("timeDisplay").innerText = "";
+	  
+
+
+    }
+
+   
+
+    function resetQuiz() {
+    
+      answered = {};
+      
+      document.getElementById("questionBox").innerHTML = "";
+      document.getElementById("resultBox").innerHTML = "";
+      document.getElementById("timeDisplay").innerText = "";
+      document.getElementById("pauseButton").style.display = "none";
+
+      const buttons = document.querySelectorAll("#buttons button");
+      buttons.forEach((btn, index) => {
+        if (index < Object.keys(questions).length) {
+          btn.style.display = "inline-block";
+        }
+      });
+
+      document.getElementById("resetButton").style.display = "none";
+	  
+    }
+  </script>
+
+</body>
+</html>
